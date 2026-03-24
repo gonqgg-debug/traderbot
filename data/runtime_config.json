@@ -19,9 +19,9 @@
   },
   "weather": {
     "max_slippage": 0.05,
-    "min_volume": 10.0,
+    "min_volume": 500.0,
     "min_hours_to_resolution": 2.0,
-    "max_hours_to_resolution": 72.0,
+    "max_hours_to_resolution": 168.0,
     "max_yes_price": 0.85,
     "min_yes_price": 0.06,
     "stop_loss_pct": 0.24,
@@ -51,6 +51,6 @@
     "max_weather_buckets_per_city_date": 0,
     "max_weather_signals_returned": 0
   },
-  "updated_at": "2026-03-23T23:15:00.000000+00:00",
-  "updated_by": "boring weather: tighter edge, forecast margin, reentry discipline"
+  "updated_at": "2026-03-24T03:32:09.000000+00:00",
+  "updated_by": "extended weather window + liquidity floor"
 }

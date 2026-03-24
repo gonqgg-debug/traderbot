@@ -1,6 +1,6 @@
 {
-  "last_scan": "2026-03-24T02:49:54.357516+00:00",
-  "btc_price": 70549.0,
+  "last_scan": "2026-03-24T03:26:02.847695+00:00",
+  "btc_price": 70517.0,
   "markets_analyzed": 7,
   "trades_placed": 0,
   "pnl_24h": 70.93,
@@ -12,32 +12,20 @@
     {
       "question": "Will the highest temperature in Tokyo be 16\u00b0C or higher on March 26?",
       "signal": "BUY_YES",
-      "edge_pct": 63.6,
+      "edge_pct": 64.1,
       "confidence": 0.7257,
-      "market_price": 0.09,
-      "market_pct": 9.0,
-      "ev_per_dollar": 0.6357,
-      "bet_usd": 8.7,
+      "market_price": 0.085,
+      "market_pct": 8.5,
+      "ev_per_dollar": 0.6407,
+      "bet_usd": 8.72,
       "strategy": "weather_noaa",
-      "reasoning": "62.4F (gfs), model 73% vs 9%"
+      "reasoning": "62.4F (gfs), model 73% vs 8%"
     }
   ],
   "arb": [],
   "arb_checks": [
     {
-      "question": "Bitcoin Up or Down - March 23, 10:45PM-11:00PM ET",
-      "yes": 0.42,
-      "no": 0.58,
-      "sum": 1.0
-    },
-    {
-      "question": "Bitcoin Up or Down - March 23, 10:50PM-10:55PM ET",
-      "yes": 0.515,
-      "no": 0.485,
-      "sum": 1.0
-    },
-    {
-      "question": "Bitcoin Up or Down - March 23, 11:00PM-11:15PM ET",
+      "question": "Bitcoin Up or Down - March 23, 11:15PM-11:30PM ET",
       "yes": 0.505,
       "no": 0.495,
       "sum": 1.0
@@ -61,7 +49,19 @@
       "sum": 1.0
     },
     {
+      "question": "Bitcoin Up or Down - March 24, 3:30AM-3:45AM ET",
+      "yes": 0.5,
+      "no": 0.5,
+      "sum": 1.0
+    },
+    {
       "question": "Bitcoin Up or Down - March 24, 3:45AM-4:00AM ET",
+      "yes": 0.5,
+      "no": 0.5,
+      "sum": 1.0
+    },
+    {
+      "question": "Bitcoin Up or Down - March 24, 4:00AM-4:15AM ET",
       "yes": 0.5,
       "no": 0.5,
       "sum": 1.0
@@ -81,14 +81,14 @@
     {
       "question": "Will the highest temperature in Tokyo be 16\u00b0C or higher on March 26?",
       "signal": "BUY_YES",
-      "edge_pct": 63.6,
+      "edge_pct": 64.1,
       "confidence": 0.7257,
-      "market_price": 0.09,
-      "market_pct": 9.0,
-      "ev_per_dollar": 0.6357,
-      "bet_usd": 8.7,
+      "market_price": 0.085,
+      "market_pct": 8.5,
+      "ev_per_dollar": 0.6407,
+      "bet_usd": 8.72,
       "strategy": "weather_noaa",
-      "reasoning": "62.4F (gfs), model 73% vs 9%"
+      "reasoning": "62.4F (gfs), model 73% vs 8%"
     }
   ],
   "open_positions": [

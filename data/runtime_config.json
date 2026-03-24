@@ -19,7 +19,7 @@
   },
   "weather": {
     "max_slippage": 0.05,
-    "min_volume": 500.0,
+    "min_volume": 200.0,
     "min_hours_to_resolution": 2.0,
     "max_hours_to_resolution": 168.0,
     "max_yes_price": 0.85,
@@ -51,6 +51,6 @@
     "max_weather_buckets_per_city_date": 0,
     "max_weather_signals_returned": 0
   },
-  "updated_at": "2026-03-24T03:32:09.000000+00:00",
-  "updated_by": "extended weather window + liquidity floor"
+  "updated_at": "2026-03-24T13:56:38.000000+00:00",
+  "updated_by": "weather min_volume 200 (was 500); liquidity vs signal count balance"
 }

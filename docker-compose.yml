@@ -1,0 +1,50 @@
+services:
+  # ─── OpenClaw runtime ───────────────────
+  openclaw:
+    # Official images are on GHCR (Docker Hub openclaw/openclaw is often unavailable).
+    image: ghcr.io/openclaw/openclaw:latest
+    container_name: openclaw
+    restart: unless-stopped
+    ports:
+      - "18789:18789"     # gateway API
+    volumes:
+      - ./skills:/app/skills          # tus skills montadas en caliente
+      - ./data:/data                  # same SQLite as host PM2 / cron (openclaw_memory.db)
+    env_file:
+      - .env
+    environment:
+      - PLATFORM=telegram
+      - SKILLS_DIR=/app/skills
+      - MEMORY_DB_PATH=/data/openclaw_memory.db
+      - MARKET_CACHE_PATH=/data/market_cache.json
+      # YAML: $$ → $ — overrides .env so Compose does not strip `$btc` from BTC_ONLY_KEYWORDS
+      - BTC_ONLY_KEYWORDS=bitcoin,btc,$$btc,xbt,₿
+      - LOG_LEVEL=INFO
+
+  # ─── Cron scheduler ─────────────────────
+  # Alternativa: OpenClaw tiene cron incorporado.
+  # Este servicio es un fallback si OpenClaw no lo soporta.
+  scheduler:
+    image: python:3.11-slim
+    container_name: poly_scheduler
+    restart: unless-stopped
+    working_dir: /app
+    volumes:
+      - ./skills/market_scanner:/app
+      - ./data:/data
+    env_file:
+      - .env
+    environment:
+      - MEMORY_DB_PATH=/data/openclaw_memory.db
+      - BTC_ONLY_KEYWORDS=bitcoin,btc,$$btc,xbt,₿
+    command: >
+      bash -c "
+        pip install -r /app/../../../requirements.txt -q &&
+        while true; do
+          python market_scanner.py;
+          sleep 300;
+        done
+      "
+    depends_on:
+      - openclaw
+
